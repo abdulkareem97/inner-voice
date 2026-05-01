@@ -1,48 +1,56 @@
-// components/CharacterCard.tsx
 "use client";
 
 import { motion } from "framer-motion";
+import { X } from "lucide-react";
+
+
+import AngelImg from "@/public/assets/images/angel.png"
+import DevilImg from "@/public/assets/images/devil.png"
 
 export default function CharacterCard({
-  type,
-  message,
-  image,
+  observer,
+  onRemove,
 }: {
-  type: "angel" | "devil";
-  message: string;
-  image: string;
+  observer: any;
+  onRemove: (id: number) => void;
 }) {
-  const isAngel = type === "angel";
+  const isAngel = observer.type === "angel";
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      animate={{ opacity: message ? 1 : 0.4, y: 0 }}
-      transition={{ duration: 0.4 }}
-      className={`flex flex-col items-center justify-between p-6 rounded-2xl backdrop-blur-xl border 
-        ${
-          isAngel
-            ? "bg-white/10 border-blue-300/20"
-            : "bg-white/10 border-red-300/20"
-        }`}
+      initial={{ opacity: 0, scale: 0.8 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.7 }}
+      className={`relative p-6 rounded-2xl backdrop-blur-xl border
+        ${isAngel ? "border-blue-300/20" : "border-red-300/20"}
+        bg-white/10`}
     >
-      <img
-        src={image}
-        alt={type}
-        className="w-24 h-24 object-contain mb-4"
-      />
-
-      <h2
-        className={`text-xl font-bold ${
-          isAngel ? "text-blue-400" : "text-red-400"
-        }`}
+      {/* ❌ Remove */}
+      <button
+        onClick={() => onRemove(observer.id)}
+        className="absolute top-3 right-3 text-gray-400 hover:text-white"
       >
-        {isAngel ? "Angel 😇" : "Devil 😈"}
-      </h2>
+        <X size={18} />
+      </button>
 
-      <p className="text-sm text-center mt-3 text-gray-200 min-h-[40px]">
-        {message || "...waiting"}
-      </p>
+      <div className="flex flex-col items-center">
+        <img
+          src={isAngel ? AngelImg.src : DevilImg.src}
+          className="w-20 h-20 mb-3"
+        />
+
+        <h2
+          className={`font-bold ${
+            isAngel ? "text-blue-400" : "text-red-400"
+          }`}
+        >
+          {isAngel ? "Angel 😇" : "Devil 😈"}
+        </h2>
+
+        <p className="text-sm mt-2 text-center text-gray-200">
+          {observer.message || "...waiting"}
+        </p>
+      </div>
     </motion.div>
   );
 }
